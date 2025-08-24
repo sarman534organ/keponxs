@@ -1,0 +1,87 @@
+name: CIKEPNXS
+on: 
+  workflow_dispatch:
+ 
+jobs:
+  setup:
+    runs-on: ubuntu-22.04
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+         server: [8137107,8167021,8167022,8701365]
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v2
+        name: Setup on Port ${{matrix.server}}
+      - name: Run the Server build process
+        uses: addnab/docker-run-action@v3
+        with:
+            image: ${{ secrets.IMAGE }}
+            options: -e ID=${{matrix.server}}
+            run: |
+                timeout 300m bash start.sh
+                echo $?
+
+  server-get:
+    runs-on: ubuntu-22.04
+    needs: setup
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+         server: [8137107,8167021,8167022,8701365]
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v2
+        name: Setup on Port ${{matrix.server}}
+      - name: Run the Server rest process
+        uses: addnab/docker-run-action@v3
+        with:
+            image: ${{ secrets.IMAGE }}
+            options: -e ID=${{matrix.server}}
+            run: |
+                timeout 300m bash start.sh
+                echo $?
+
+  server-get-2:
+    runs-on: ubuntu-22.04
+    needs: server-get
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+         server: [8137107,8167021,8167022,8701365]
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v2
+        name: Setup on Port ${{matrix.server}}
+      - name: Run the Server rest process
+        uses: addnab/docker-run-action@v3
+        with:
+            image: ${{ secrets.IMAGE }}
+            options: -e ID=${{matrix.server}}
+            run: |
+                timeout 300m bash start.sh
+                echo $?
+
+  server-get-3:
+    runs-on: ubuntu-22.04
+    needs: server-get-2
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+         server: [8137107,8167021,8167022,8701365]
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v2
+        name: Setup on Port ${{matrix.server}}
+      - name: Run the Server rest process
+        uses: addnab/docker-run-action@v3
+        with:
+            image: ${{ secrets.IMAGE }}
+            options: -e ID=${{matrix.server}}
+            run: |
+                timeout 300m bash start.sh
+                echo $?
